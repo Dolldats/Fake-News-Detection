@@ -17,8 +17,15 @@ namespace FND.API
             builder.Services.AddControllers().AddJsonOptions(options =>
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
             builder.Services.AddSwaggerGen();
+            var allowedOrigins = builder.Configuration["Cors:AllowedOrigins"]?
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                ?? Array.Empty<string>();
             builder.Services.AddCors(options => options.AddPolicy("ChromeExtension", policy =>
-                policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
+            {
+                if (allowedOrigins.Length > 0) policy.WithOrigins(allowedOrigins);
+                else policy.AllowAnyOrigin();
+                policy.AllowAnyHeader().AllowAnyMethod();
+            }));
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
                 ?? throw new InvalidOperationException("DefaultConnection is not configured.");
             builder.Services.AddDbContext<FND.Infastructure.Data.FNDDbContext>(options =>

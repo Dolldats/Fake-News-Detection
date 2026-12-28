@@ -17,6 +17,14 @@ public sealed class NewsRepository : INewsRepository
         return _dbContext.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task AddAsync(NewsArticle article, AnalysisResult result, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        _dbContext.NewsArticles.Add(article);
+        _dbContext.AnalysisResults.Add(result);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+    }
+
     public Task<NewsArticle?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();

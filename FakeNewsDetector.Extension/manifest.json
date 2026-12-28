@@ -16,6 +16,7 @@
   ],
   "host_permissions": [
     "http://localhost:5011/*",
-    "https://localhost:7000/*"
+    "https://localhost:7000/*",
+    "https://fake-news-detection-production-010d.up.railway.app/*"
   ]
 }

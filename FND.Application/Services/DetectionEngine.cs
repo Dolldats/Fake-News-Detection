@@ -68,7 +68,8 @@ public sealed class DetectionEngine : IDetectionEngine
         var signals = new List<(string Name, double Score, double Weight)>();
         string fullText = $"{article.Title} {article.Content}";
         string lowerText = fullText.ToLowerInvariant();
-        string lowerTitle = (article.Title ?? string.Empty).ToLowerInvariant();
+        string title = article.Title ?? string.Empty;
+        string lowerTitle = title.ToLowerInvariant();
         string source = (article.Source ?? string.Empty).ToLowerInvariant().Trim();
 
         // 1. Source credibility
@@ -76,7 +77,7 @@ public sealed class DetectionEngine : IDetectionEngine
         signals.Add(("Source credibility", sourceScore, 0.30));
 
         // 2. Sensationalism
-        var sensationalismScore = ScoreSensationalism(fullText, lowerText, lowerTitle);
+        var sensationalismScore = ScoreSensationalism(fullText, lowerText, lowerTitle, title);
         signals.Add(("Sensationalism", sensationalismScore, 0.20));
 
         // 3. Writing quality
@@ -179,7 +180,7 @@ public sealed class DetectionEngine : IDetectionEngine
         "you have been lied to", "secret they", "banned video"
     };
 
-    private static double ScoreSensationalism(string fullText, string lowerText, string lowerTitle)
+    private static double ScoreSensationalism(string fullText, string lowerText, string lowerTitle, string title)
     {
         double penalty = 0.0;
 
@@ -198,12 +199,9 @@ public sealed class DetectionEngine : IDetectionEngine
         penalty -= Math.Min(clickbaitHits * 0.15, 0.6);
 
         // Title in all caps is a red flag
-        if (lowerTitle.Length > 10 && lowerTitle.ToUpperInvariant() == (fullText.Length >= lowerTitle.Length ? fullText[..lowerTitle.Length] : ""))
+        if (title.Length > 10 && title.Any(char.IsLetter) && title == title.ToUpperInvariant())
         {
-            // title was typed in all-caps
-            bool titleAllCaps = lowerTitle.Length > 10
-                && Regex.IsMatch(fullText[..Math.Min(fullText.Length, lowerTitle.Length + 1)], @"^[A-Z\s\d\W]+$");
-            if (titleAllCaps) penalty -= 0.2;
+            penalty -= 0.2;
         }
 
         // Clamp to [-1, 0] — sensationalism can only penalize, not boost

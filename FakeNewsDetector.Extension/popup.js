@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5011/api/news/analyze';
+const API_URL = 'https://fake-news-detection-production-010d.up.railway.app/api/news/analyze';
 
 const form = document.getElementById('analysis-form');
 const button = document.getElementById('analyze-button');

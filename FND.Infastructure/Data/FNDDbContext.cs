@@ -17,6 +17,10 @@ public sealed class FNDDbContext : DbContext
             entity.Property(article => article.Title).HasMaxLength(500).IsRequired();
             entity.Property(article => article.Content).IsRequired();
             entity.Property(article => article.Source).HasMaxLength(500);
+            entity.HasMany<AnalysisResult>()
+                .WithOne()
+                .HasForeignKey(result => result.NewsArticleId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
         modelBuilder.Entity<AnalysisResult>(entity =>
         {

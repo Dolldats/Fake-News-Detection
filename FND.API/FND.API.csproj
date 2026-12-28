@@ -14,8 +14,6 @@
     </PackageReference>
     <ProjectReference Include="..\FND.Application\FND.Application.csproj" />
     <ProjectReference Include="..\FND.Infastructure\FND.Infastructure.csproj" />
-    <ProjectReference Include="..\FND.Application\FND.Application.csproj" />
-    <ProjectReference Include="..\FND.Infastructure\FND.Infastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -21,8 +21,7 @@ public sealed class NewsService : INewsService
         ArgumentNullException.ThrowIfNull(request);
         var article = new NewsArticle(request.Title, request.Content, request.Source);
         var result = await _detectionEngine.AnalyzeAsync(article, cancellationToken);
-        await _newsRepository.AddAsync(article, cancellationToken);
-        await _newsRepository.AddAnalysisAsync(result, cancellationToken);
+        await _newsRepository.AddAsync(article, result, cancellationToken);
 
         return new AnalysisResponse(article.Id, result.Id, result.Verdict, result.ConfidenceScore, result.Explanation, result.AnalyzedAtUtc);
     }
