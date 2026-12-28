@@ -1,4 +1,5 @@
-const API_URL = 'https://fake-news-detection-production-010d.up.railway.app/api/news/analyze';
+// Change this to the URL of the newly deployed API before loading the extension.
+const API_URL = 'http://localhost:5011/api/news/analyze';
 
 const form = document.getElementById('analysis-form');
 const button = document.getElementById('analyze-button');
