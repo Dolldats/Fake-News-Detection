@@ -10,5 +10,6 @@ FakeNewsDetector.Extension.zip
 # Local configuration and secrets
 appsettings.Local.json
 appsettings.*.Local.json
+FND.API/appsettings.Development.json
 *.pfx
 
